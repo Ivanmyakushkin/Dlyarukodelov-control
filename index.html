@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172554"><meta name="description" content="Мобильная система учёта магазина Для рукоделов">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+<title>DLYARUKODELOV CONTROL</title>
+</head>
+<body>
+<header><div><div class="eyebrow">ДЛЯ РУКОДЕЛОВ</div><h1>CONTROL</h1></div><div id="net" class="pill">Проверка связи…</div></header>
+<main>
+<section id="view-home" class="view active">
+  <div class="hero"><div class="eyebrow">МОЙ МАГАЗИН</div><h2>Панель управления</h2><p>Локальный учёт товаров и операций</p></div>
+  <div class="stats">
+    <article><span>Товаров</span><strong id="stat-products">0</strong></article>
+    <article><span>Общий склад</span><strong id="stat-stock">0</strong></article>
+    <article><span>Продажи офлайн</span><strong id="stat-sales">0</strong></article>
+    <article><span>Ожидают синхронизации</span><strong id="stat-queue">0</strong></article>
+  </div>
+  <div class="card"><h3>Быстрые действия</h3><div class="quick">
+    <button data-go="products">＋ Товар</button><button data-go="movement">⇄ Движение</button>
+    <button data-go="sale">▣ Продажа</button><button data-go="scan">▦ Сканировать</button>
+  </div></div>
+  <div class="card"><h3>Последние операции</h3><div id="recent" class="muted">Пока операций нет.</div></div>
+  <div class="notice">Автономный режим активен: записи сохраняются на этом телефоне. Для защиты данных регулярно создавай резервную копию.</div>
+</section>
+
+<section id="view-products" class="view">
+  <div class="section-head"><div><div class="eyebrow">СПРАВОЧНИК</div><h2>Товары</h2></div><button class="primary" id="add-product">＋ Добавить</button></div>
+  <input id="product-search" class="search" placeholder="Поиск по названию, SKU или штрихкоду">
+  <div id="product-list" class="list"></div>
+  <div id="product-form" class="card hidden">
+    <h3>Новый товар</h3>
+    <label>Название *<input id="p-name" required></label>
+    <label>Категория<input id="p-category"></label>
+    <div class="two"><label>Штрихкод<input id="p-barcode" inputmode="numeric"></label><label>Единица<select id="p-unit"><option>шт</option><option>упак</option><option>м</option><option>набор</option><option>кг</option></select></label></div>
+    <div class="two"><label>Себестоимость, сум<input id="p-cost" type="number" min="0" value="0"></label><label>Цена офлайн, сум<input id="p-price" type="number" min="0" value="0"></label></div>
+    <div class="two"><label>Цена Uzum, сум<input id="p-uzum" type="number" min="0" value="0"></label><label>Мин. остаток<input id="p-min" type="number" min="0" value="0"></label></div>
+    <label>Поставщик<input id="p-supplier"></label>
+    <div class="actions"><button id="save-product" class="primary">Сохранить</button><button id="cancel-product" class="secondary">Отмена</button></div>
+  </div>
+</section>
+
+<section id="view-movement" class="view">
+  <div class="eyebrow">СКЛАДСКОЙ УЧЁТ</div><h2>Движение товара</h2>
+  <div class="card">
+    <label>Товар<select id="m-product"></select></label>
+    <label>Операция<select id="m-type">
+      <option value="purchase">Приход на общий склад</option><option value="to_transit">Отправка в пути на FBO</option>
+      <option value="fbo_receive">Приёмка FBO</option><option value="fbo_return">Возврат с FBO</option>
+      <option value="writeoff">Списание с общего склада</option><option value="adjust">Корректировка общего склада</option>
+    </select></label>
+    <label>Количество<input id="m-qty" type="number" min="0.01" step="0.01"></label>
+    <label>Документ / комментарий<input id="m-note"></label>
+    <button id="save-movement" class="primary full">Записать операцию</button>
+  </div>
+  <div class="card"><h3>Остатки</h3><div id="stock-list" class="list"></div></div>
+</section>
+
+<section id="view-sale" class="view">
+  <div class="eyebrow">ОФЛАЙН-МАГАЗИН</div><h2>Новая продажа</h2>
+  <div class="card">
+    <label>Товар<select id="s-product"></select></label>
+    <label>Количество<input id="s-qty" type="number" min="0.01" step="0.01" value="1"></label>
+    <label>Цена за единицу, сум<input id="s-price" type="number" min="0" step="100"></label>
+    <label>Номер чека / комментарий<input id="s-note"></label>
+    <button id="save-sale" class="primary full">Зарегистрировать продажу</button>
+  </div>
+  <div class="card"><h3>Последние продажи</h3><div id="sales-list" class="list"></div></div>
+</section>
+
+<section id="view-scan" class="view">
+  <div class="eyebrow">ПОИСК ТОВАРА</div><h2>Сканер штрихкода</h2>
+  <div class="card">
+    <video id="camera" playsinline class="hidden"></video>
+    <button id="start-camera" class="primary full">Включить камеру</button>
+    <label>Или введи / вставь штрихкод<input id="scan-input" inputmode="numeric" autocomplete="off"></label>
+    <button id="find-barcode" class="secondary full">Найти товар</button>
+    <div id="scan-result"></div>
+    <p class="muted small">Для камеры нужен HTTPS и поддержка BarcodeDetector браузером. Ручной поиск работает всегда.</p>
+  </div>
+</section>
+
+<section id="view-reports" class="view">
+  <div class="eyebrow">КОНТРОЛЬ ДАННЫХ</div><h2>Отчёты и резервная копия</h2>
+  <div class="card">
+    <h3>Данные на устройстве</h3><p class="muted">В этой версии база хранится в памяти браузера (IndexedDB) этого телефона.</p>
+    <button id="export-backup" class="primary full">Скачать резервную копию JSON</button>
+    <label class="file-label">Восстановить из копии JSON<input id="import-backup" type="file" accept=".json,application/json"></label>
+    <button id="export-csv" class="secondary full">Экспортировать каталог CSV</button>
+  </div>
+  <div class="card"><h3>Состояние синхронизации</h3><p id="sync-state">Локальный режим. Серверная синхронизация ещё не подключена.</p><p class="muted small">Не вставляй API-ключ Uzum в приложение или резервную копию. В будущей облачной версии ключ будет храниться только на сервере.</p></div>
+  <div class="card danger"><h3>Важно</h3><p>Очистка данных браузера может удалить локальную базу. Делай резервную копию. Не используй прототип как единственный бухгалтерский учёт.</p></div>
+</section>
+</main>
+<nav>
+<button class="tab active" data-view="home"><b>⌂</b><span>Главная</span></button>
+<button class="tab" data-view="products"><b>▤</b><span>Товары</span></button>
+<button class="tab" data-view="movement"><b>⇄</b><span>Склад</span></button>
+<button class="tab" data-view="sale"><b>＋</b><span>Продажа</span></button>
+<button class="tab" data-view="reports"><b>☷</b><span>Ещё</span></button>
+</nav>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>

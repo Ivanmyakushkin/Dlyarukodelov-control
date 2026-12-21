@@ -1,0 +1,10 @@
+{
+  "name": "DLYARUKODELOV CONTROL",
+  "short_name": "DR CONTROL",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f5f9",
+  "theme_color": "#172554",
+  "lang": "ru",
+  "icons": []
+}
