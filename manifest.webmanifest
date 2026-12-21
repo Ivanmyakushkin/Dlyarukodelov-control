@@ -1,10 +1,33 @@
 {
+  "id": "./",
   "name": "DLYARUKODELOV CONTROL",
   "short_name": "DR CONTROL",
+  "description": "Мобильная система управления магазином Для рукоделов",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#f3f5f9",
   "theme_color": "#172554",
   "lang": "ru",
-  "icons": []
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
 }
